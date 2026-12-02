@@ -1,0 +1,110 @@
+:root {
+  --bg: #f4f5f7;
+  --card: #ffffff;
+  --text: #1c1f26;
+  --muted: #5d6573;
+  --border: #d9dde3;
+  --accent: #1f5eff;
+  --income: #12805c;
+  --expense: #b42318;
+  --warning: #b54708;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.app-header { padding: 1.5rem 1rem 0.5rem; max-width: 760px; margin: 0 auto; }
+.app-header h1 { margin: 0; font-size: 1.6rem; }
+.app-header p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.layout { max-width: 760px; margin: 0 auto; padding: 1rem; display: grid; gap: 1rem; }
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+}
+.card h2 { margin: 0 0 0.75rem; font-size: 1.05rem; }
+
+.summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+.stat { display: flex; flex-direction: column; gap: 0.25rem; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+.stat strong { font-size: 1.1rem; word-break: break-word; }
+#sum-income { color: var(--income); }
+#sum-expense { color: var(--expense); }
+
+label { display: block; margin: 0.5rem 0 0.25rem; font-size: 0.9rem; color: var(--muted); }
+input, select {
+  width: 100%;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font: inherit;
+  background: #fff;
+  color: inherit;
+}
+input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0 0.75rem; }
+
+button {
+  margin-top: 0.75rem;
+  padding: 0.55rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover { filter: brightness(0.92); }
+
+.inline-form { display: flex; gap: 0.5rem; align-items: flex-start; }
+.inline-form button { margin-top: 0; }
+
+.status { margin: 0.75rem 0 0; font-weight: 600; }
+.status.ok { color: var(--income); }
+.status.warning { color: var(--warning); }
+.status.over { color: var(--expense); }
+.error { color: var(--expense); min-height: 1.2em; margin: 0.5rem 0 0; }
+
+.breakdown, .tx-list { list-style: none; margin: 0; padding: 0; }
+.breakdown li { margin-bottom: 0.6rem; }
+.bar-head { display: flex; justify-content: space-between; font-size: 0.9rem; }
+.bar { height: 8px; background: var(--border); border-radius: 4px; overflow: hidden; margin-top: 0.2rem; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+
+.tx-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.tx-list li:last-child { border-bottom: 0; }
+.tx-main { display: flex; flex-direction: column; min-width: 0; }
+.tx-meta { color: var(--muted); font-size: 0.8rem; }
+.tx-amount { font-weight: 600; white-space: nowrap; }
+.tx-amount.income { color: var(--income); }
+.tx-amount.expense { color: var(--expense); }
+.tx-right { display: flex; align-items: center; gap: 0.6rem; }
+.delete-btn { margin: 0; padding: 0.25rem 0.55rem; background: transparent; color: var(--expense); border: 1px solid var(--border); }
+.empty { color: var(--muted); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+@media (max-width: 520px) {
+  .summary { grid-template-columns: 1fr; }
+}

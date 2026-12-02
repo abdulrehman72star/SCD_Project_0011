@@ -1,0 +1,12 @@
+{
+  "name": "spendwise",
+  "version": "1.0.0",
+  "description": "SpendWise - a simple student income and expense tracker (SCD project).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node --test"
+  },
+  "engines": { "node": ">=20" }
+}
